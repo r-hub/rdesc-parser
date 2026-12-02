@@ -195,8 +195,12 @@ test('parse_stream, truncated tar.zstd', async function (t) {
       fs.createReadStream("./test/foobar_1.0.0.tar.zstd", {start: 0, end: 200})
     );
   });
-  // createZstdDecompress does not seem to error about truncation?
-  t.is(error.message, 'No DESCRIPTION file in tar archive');
+  // Older Node versions do not report truncation in createZstdDecompress,
+  // newer ones (e.g. 24.22) do.
+  t.regex(
+    error.message,
+    /^(No DESCRIPTION file in tar archive|unexpected end of file)$/
+  );
 });
 
 test('parse_stream, truncated zip', async function (t) {
