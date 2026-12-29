@@ -36,7 +36,7 @@
     "unzipper": "^0.12.3"
   },
   "overrides": {
-    "tar": "^8.0.5"
+    "tar": "^8.1.4"
   },
   "devDependencies": {
     "ava": "^8.6.0",
